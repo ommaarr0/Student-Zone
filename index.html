@@ -1,145 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Zone</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f3f6fc;
-      color: #172554;
-    }
-
-    header {
-      background: #172554;
-      color: white;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 {
-      color: #60a5fa;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: linear-gradient(135deg, #172554, #2563eb);
-      color: white;
-    }
-
-    .hero h2 {
-      font-size: 36px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
-
-    .hero button {
-      background: #fbbf24;
-      border: none;
-      padding: 13px 30px;
-      border-radius: 10px;
-      font-size: 17px;
-      cursor: pointer;
-    }
-
-    .sections {
-      padding: 45px 8%;
-      text-align: center;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .card {
-      background: white;
-      padding: 30px 15px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px #00000010;
-    }
-
-    .card h3 {
-      margin-bottom: 12px;
-      color: #2563eb;
-    }
-
-    footer {
-      background: #172554;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Zone 2.0</title>
+<style>
+:root{--navy:#102344;--blue:#2563eb;--sky:#eaf2ff;--bg:#f5f8ff;--muted:#718096;--line:#e4eaf4;--green:#15966a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(120deg,#102f72,#287cf0);color:white;padding:17px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 5px 22px #0b28642b}
+.brand{font-weight:900;font-size:23px}.brand small{display:block;font-size:12px;font-weight:400;opacity:.8}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:14px}nav a:hover{background:#ffffff25}
+main{width:min(1180px,93%);margin:25px auto 55px}.hero{background:linear-gradient(115deg,#123b91,#2c82f4);color:#fff;border-radius:24px;padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.3;margin:0 0 10px}.hero p{opacity:.9;max-width:650px}.hero-art{font-size:clamp(70px,12vw,125px);text-align:center;filter:drop-shadow(0 10px 10px #09245b55)}
+.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:10px 16px;font-weight:bold}.btn.light{background:#fff;color:#164ba4}.btn.soft{background:var(--sky);color:#1854b5}.btn.danger{background:#fff0f0;color:#bd3434}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:13px}.section h2{margin:0;font-size:23px}.sub{color:var(--muted);font-size:13px}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 7px 22px #193b7010}
+.setup{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field select,.field input,.search{width:100%;border:1px solid #d6dfed;background:white;border-radius:10px;padding:11px;color:var(--navy)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;font-size:25px;color:var(--blue)}.stat span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.course{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}.course .emoji{font-size:30px}.course h3{margin:0;font-size:17px}.course p{margin:0;color:var(--muted);font-size:13px;flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;background:#eef4ff;color:#2457a7;border-radius:30px;padding:3px 9px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar>*{flex:1;min-width:160px}
+.lesson-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:13px}.lesson{padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}.lesson small{display:block;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:white;color:var(--navy);padding:8px 13px;border-radius:10px}.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.task-add{display:flex;gap:8px;flex-wrap:wrap}.task-add input{flex:1;min-width:180px;border:1px solid #d6dfed;border-radius:10px;padding:11px}.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.task span{flex:1}.task.done span{text-decoration:line-through;color:#9aa5b5}
+.timer{text-align:center}.clock{font-size:58px;font-weight:900;direction:ltr}.progress{height:9px;background:#e7edf7;border-radius:20px;overflow:hidden;margin:12px auto;max-width:420px}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}.question label{display:block;padding:5px;cursor:pointer}.result{font-weight:bold;margin-top:12px}
+.notice{background:#fff8e7;border:1px solid #f3dfad;color:#75551b;border-radius:13px;padding:12px;font-size:13px}
+.modal{position:fixed;inset:0;background:#07152c99;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{background:#fff;border-radius:18px;padding:22px;width:min(650px,100%);max-height:85vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-box h3{margin-top:0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.setup{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{position:static}.hero{grid-template-columns:1fr}.hero-art{display:none}.setup,.grid,.lesson-list{grid-template-columns:1fr}.clock{font-size:46px}nav a{padding:6px;font-size:12px}}
+</style>
 </head>
-
 <body>
+<header><div class="brand">🎓 Student Zone <small>منصتك للمذاكرة والتعلّم</small></div>
+<nav><a href="#home">الرئيسية</a><a href="#courses">المواد</a><a href="#lessons">الدروس</a><a href="#exams">الامتحانات</a><a href="#planner">المذاكرة</a></nav></header>
+<main>
+<section class="hero" id="home"><div><h1>كل دراستك في مكان واحد 💙</h1><p>اختار مرحلتك وصفك ونظام دراستك، واستكشف المواد والدروس والتدريبات. الموقع بيدعم مدارس العربي واللغات، مع اختيار اللغة الثانية.</p><a class="btn light" href="#profile">ابدأ من هنا</a></div><div class="hero-art">📚✏️</div></section>
 
-  <header>
-    <h1>🎓 Student Zone</h1>
-    <span>رحلتك نحو النجاح</span>
-  </header>
+<section class="section" id="profile"><div class="section-head"><h2>⚙️ إعداد ملفك الدراسي</h2><span class="sub">اختياراتك بتتحفظ على جهازك</span></div>
+<div class="panel"><div class="setup">
+<div class="field"><label>المرحلة</label><select id="stage"><option value="">اختار المرحلة</option><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option></select></div>
+<div class="field"><label>الصف الدراسي</label><select id="grade"><option value="">اختار الصف</option></select></div>
+<div class="field"><label>نظام المدرسة</label><select id="track"><option value="عربي">مدارس عربي</option><option value="لغات">مدارس لغات</option></select></div>
+<div class="field"><label>اللغة الثانية</label><select id="second"><option value="فرنساوي">فرنساوي</option><option value="ألماني">ألماني</option><option value="إيطالي">إيطالي</option><option value="إسباني">إسباني</option></select></div>
+</div><div class="controls" style="margin-top:14px"><button class="btn" onclick="saveProfile()">حفظ وعرض المواد</button><span id="profileMsg" class="sub"></span></div>
+<div class="hint">في مدارس اللغات، لغة تدريس بعض المواد بتختلف حسب المدرسة والصف؛ راجع كتاب مدرستك للتأكد من لغة كل مادة.</div></div></section>
 
-  <section class="hero">
-    <h2>أهلاً بك في Student Zone</h2>
-    <p>مكانك المثالي للتعلم والتفوق وتنظيم وقتك</p>
-    <button onclick="start()">ابدأ رحلتك</button>
-  </section>
+<section class="section"><div class="section-head"><h2>📊 ملخص تقدمك</h2></div><div class="stats">
+<div class="stat"><b id="statTasks">0</b><span>مهام مكتملة</span></div><div class="stat"><b id="statLessons">0</b><span>دروس تمت مراجعتها</span></div><div class="stat"><b id="statMinutes">0</b><span>دقائق تركيز</span></div><div class="stat"><b id="statExams">0</b><span>اختبارات مكتملة</span></div>
+</div></section>
 
-  <section class="sections">
-    <h2>اكتشف أقسام الموقع</h2>
+<section class="section" id="courses"><div class="section-head"><h2>📘 المواد الدراسية</h2><span class="sub" id="courseCaption">احفظ ملفك الدراسي لعرض مواد مناسبة</span></div>
+<div class="toolbar"><input class="search" id="courseSearch" placeholder="ابحث عن مادة..." oninput="renderCourses()"><select id="courseFilter" onchange="renderCourses()"><option value="all">كل المواد</option><option value="core">مواد أساسية</option><option value="language">لغات</option></select></div>
+<div class="grid" id="courseGrid" style="margin-top:13px"></div></section>
 
-    <div class="cards">
-      <div class="card">
-        <h3>📚 المراحل الدراسية</h3>
-        <p>ابتدائي وإعدادي وثانوي</p>
-      </div>
+<section class="section" id="lessons"><div class="section-head"><h2>📖 الدروس والمراجعة</h2><span class="sub">اختر مادة لعرض وحدات مقترحة</span></div>
+<div class="panel"><div class="toolbar"><select id="lessonSubject" onchange="renderLessons()"><option value="">اختار المادة</option></select><input class="search" id="lessonSearch" placeholder="ابحث في أسماء الوحدات..." oninput="renderLessons()"></div><div class="lesson-list" id="lessonList"><div class="sub">اختار ملفك الدراسي ثم مادة.</div></div></div></section>
 
-      <div class="card">
-        <h3>📝 الاختبارات</h3>
-        <p>اختبر معلوماتك بنفسك</p>
-      </div>
+<section class="section" id="exams"><div class="section-head"><h2>📝 اختبر نفسك</h2><span class="sub">أسئلة تدريبية عامة قابلة للتطوير حسب المنهج</span></div><div class="panel"><div class="notice">الأسئلة الحالية نموذج تجريبي للتوضيح، وليست امتحانات رسمية أو تغطية كاملة لمنهج سنة دراسية بعينها.</div><div id="quizArea"></div><button class="btn" style="margin-top:12px" onclick="submitQuiz()">تصحيح الاختبار</button><div id="quizResult" class="result"></div></div></section>
 
-      <div class="card">
-        <h3>📅 جدول المذاكرة</h3>
-        <p>نظم وقتك وحقق أهدافك</p>
-      </div>
+<section class="section" id="planner"><div class="section-head"><h2>🗓️ خطة المذاكرة</h2></div><div class="panel"><div class="task-add"><input id="taskInput" placeholder="مثال: مراجعة Unit 1 في الإنجليزي"><button class="btn" onclick="addTask()">إضافة مهمة</button></div><div id="taskList"></div></div></section>
 
-      <div class="card">
-        <h3>⏱️ مؤقت المذاكرة</h3>
-        <p>ركز ونظم وقت دراستك</p>
-      </div>
-    </div>
-  </section>
+<section class="section" id="focus"><div class="section-head"><h2>⏱️ مؤقت التركيز</h2></div><div class="panel timer"><div id="timerLabel">جلسة تركيز</div><div class="clock" id="clock">25:00</div><div class="progress"><i id="timerProgress"></i></div><button class="btn" id="timerStart" onclick="toggleTimer()">ابدأ</button> <button class="btn soft" onclick="resetTimer()">إعادة ضبط</button> <button class="btn soft" onclick="changeTimerMode()">استراحة 5 دقائق</button><p class="sub">كل جلسة تركيز مكتملة بتتضاف لإحصائياتك.</p></div></section>
 
-  <footer>
-    جميع الحقوق محفوظة © Student Zone
-  </footer>
+<section class="section"><div class="section-head"><h2>💡 نصائح سريعة</h2></div><div class="grid"><div class="card">🎯 قسّم الدرس لأجزاء صغيرة وحدد هدف واضح.</div><div class="card">🧠 راجع من الذاكرة وحل أسئلة بعد كل درس.</div><div class="card">🌿 خُد فواصل منتظمة وحافظ على نوم كفاية.</div></div></section>
+</main>
+<footer>Student Zone 2.0 · نسخة تجريبية قابلة للتطوير</footer>
 
-  <script>
-    function start() {
-      alert("أهلاً بك في Student Zone! 🚀");
-    }
-  </script>
+<div class="modal" id="lessonModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-top"><h3 id="modalTitle">عنوان الدرس</h3><button class="btn soft" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
 
-</body>
-</html>
+<script>
+const $=id=>document.getElementById(id);
+const grades={ابتدائي:["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"],إعدادي:["الأول الإعدادي","الثاني الإعدادي","الثالث الإعدادي"],ثانوي:["الأول الثانوي","الثاني الثانوي","الثالث الثانوي"]};
+const common=["اللغة العربية","اللغة الإنجليزية","الرياضيات","العلوم","الدراسات الاجتماعية","التربية الدينية","الكمبيوتر وتكنولوجيا المعلومات"];
+const middle=["اللغة العربية","اللغة الإنجليزية","الرياضيات","العلوم","الدراسات الاجتماعية","الكمبيوتر وتكنولوجيا المعلومات","التربية الدينية"];
+const secondary=["اللغة العربية","اللغة الإنجليزية","الرياضيات","الفيزياء","الكيمياء","الأحياء","التاريخ","الجغرافيا","الفلسفة والمنطق"];
+let profile=JSON.parse(localStorage.getItem("szProfile")||"null");
+let tasks=JSON.parse(localStorage.getItem("szTasks")||"[]");
+let stats=JSON.parse(localStorage.getItem("szStats")||'{"lessons":0,"minutes":0,"exams":0}');
+let completedLessons=JSON.parse(localStorage.getItem("szCompleted")||"[]");
+function fillGrades(){const s=$("stage").value;$("grade").innerHTML='<option value="">اختار الصف</option>';(grades[s]||[]).forEach(x=>$("grade").add(new Option(x,x)));renderCourses();}
+$("stage").addEventListener("change",fillGrades);
+if(profile){$("stage").value=profile.stage;fillGrades();$("grade").value=profile.grade;$("track").value=profile.track;$("second").value=profile.second;}
+function subjectsFor(p){let arr=p.stage==="ابتدائي"?common:p.stage==="إعدادي"?middle:secondary;let out=arr.map((name,i)=>({name,lang:p.track==="لغات"&&["الرياضيات","العلوم","الفيزياء","الكيمياء","الأحياء"].includes(name)?"English":"عربي",type:"core",icon:["📗","🔤","➗","🔬","🌍","🕌","💻"][i%7]}));
+out.push({name:"اللغة الثانية: "+p.second,lang:p.second,type:"language",icon:"🌐"});
+if(p.track==="لغات")out.push({name:"English Language",lang:"English",type:"language",icon:"🇬🇧"});
+return out;}
+function saveProfile(){if(!$("stage").value||!$("grade").value){$("profileMsg").textContent="اختار المرحلة والصف الأول.";return;}
+profile={stage:$("stage").value,grade:$("grade").value,track:$("track").value,second:$("second").value};localStorage.setItem("szProfile",JSON.stringify(profile));$("profileMsg").textContent="تم حفظ ملفك الدراسي ✓";$("courseCaption").textContent=profile.grade+" · مدارس "+profile.track;renderCourses();fillLessonSelect();renderLessons();}
+function renderCourses(){let grid=$("courseGrid");if(!profile){grid.innerHTML='<div class="card">اختار المرحلة والصف واضغط حفظ وعرض المواد.</div>';return;}
+let q=$("courseSearch").value.trim().toLowerCase(),f=$("courseFilter").value;let arr=subjectsFor(profile).filter(x=>(x.name.toLowerCase().includes(q)||x.lang.toLowerCase().includes(q))&&(f==="all"||x.type===f));
+grid.innerHTML=arr.map((x,i)=>`<article class="course"><div class="emoji">${x.icon}</div><h3>${x.name}</h3><p>الصف: ${profile.grade}<br>لغة المادة: ${x.lang}</p><div class="tags"><span class="tag">${x.type==="language"?"لغة":"مادة دراسية"}</span><span class="tag">${profile.track}</span></div><button class="btn soft" onclick="chooseSubject('${encodeURIComponent(x.name)}')">عرض الدروس</button></article>`).join("")||'<div class="card">مفيش نتائج مطابقة للبحث.</div>';}
+function chooseSubject(n){$("lessonSubject").value=decodeURIComponent(n);renderLessons();$("lessons").scrollIntoView({behavior:"smooth"});}
+const unitTemplates={"اللغة العربية":["القراءة والفهم","النصوص","القواعد النحوية","التعبير والكتابة"],"اللغة الإنجليزية":["Vocabulary","Grammar","Reading","Writing"],"English Language":["Vocabulary & Reading","Grammar","Writing Skills","Listening & Speaking"],"الرياضيات":["المفاهيم الأساسية","التدريبات والمسائل","تطبيقات ومراجعة"],"العلوم":["المفاهيم العلمية","التجارب والملاحظات","أسئلة على الوحدة"],"اللغة الثانية: فرنساوي":["Salutations et présentations","Vocabulaire","Grammaire","Compréhension"],"اللغة الثانية: ألماني":["Begrüßungen","Wortschatz","Grammatik","Lesen und Schreiben"],"اللغة الثانية: إيطالي":["Saluti e presentazioni","Vocabolario","Grammatica","Lettura"],"اللغة الثانية: إسباني":["Saludos y presentaciones","Vocabulario","Gramática","Lectura"]};
+function fillLessonSelect(){let old=$("lessonSubject").value;$("lessonSubject").innerHTML='<option value="">اختار المادة</option>';if(profile)subjectsFor(profile).forEach(s=>$("lessonSubject").add(new Option(s.name,s.name)));if(old)$("lessonSubject").value=old;}
+function renderLessons(){let subject=$("lessonSubject").value;let list=$("lessonList");if(!subject){list.innerHTML='<div class="sub">اختار مادة علشان تظهر وحداتها.</div>';return;}let units=unitTemplates[subject]||["الوحدة الأولى: المفاهيم الأساسية","الوحدة الثانية: شرح وتطبيق","تدريبات ومراجعة","اختبار على المادة"];let q=$("lessonSearch").value.toLowerCase();units=units.filter(x=>x.toLowerCase().includes(q));list.innerHTML=units.map((u,i)=>{let key=subject+"|"+u;let done=completedLessons.includes(key);return `<div class="lesson"><div><strong>${u}</strong><small>${done?"تمت المراجعة":"وحدة/موضوع مقترح"}</small></div><button class="btn ${done?"soft":""}" onclick="openLesson('${encodeURIComponent(subject)}','${encodeURIComponent(u)}')">${done?"راجع":"افتح"}</button></div>`}).join("")||'<div class="sub">لا توجد نتائج.</div>';}
+function openLesson(s,u){s=decodeURIComponent(s);u=decodeURIComponent(u);$("modalTitle").textContent=u;$("modalBody").innerHTML=`<p><b>المادة:</b> ${s}</p><p>ده مكان شرح الدرس والملخص والأمثلة والتدريبات الخاصة بالمنهج. المحتوى التفصيلي هيتضاف لما تتوفر نسخة الكتاب أو بيانات المنهج المعتمدة للصف.</p><div class="notice">الوحدة دي عنوان تنظيمي تجريبي، مش شرح رسمي من كتاب الوزارة.</div><button class="btn" style="margin-top:12px" onclick="markLesson('${encodeURIComponent(s)}','${encodeURIComponent(u)}')">علّمت الدرس كمُراجع</button>`;$("lessonModal").classList.add("show");}
+function closeModal(){$("lessonModal").classList.remove("show");}
+function markLesson(s,u){let k=decodeURIComponent(s)+"|"+decodeURIComponent(u);if(!completedLessons.includes(k)){completedLessons.push(k);stats.lessons++;localStorage.setItem("szCompleted",JSON.stringify(completedLessons));saveStats();}closeModal();renderLessons();}
+function saveStats(){localStorage.setItem("szStats",JSON.stringify(stats));renderStats();}
+function renderStats(){$("statTasks").textContent=tasks.filter(t=>t.done).length;$("statLessons").textContent=stats.lessons;$("statMinutes").textContent=stats.minutes;$("statExams").textContent=stats.exams;}
+function renderTasks(){$("taskList").innerHTML=tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span>${escapeHtml(t.text)}</span><button class="btn danger" onclick="deleteTask(${i})">حذف</button></div>`).join("")||'<p class="sub">لسه مفيش مهام. اكتب أول مهمة ليك.</p>';renderStats();}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addTask(){let v=$("taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});$("taskInput").value="";saveTasks();}
+function toggleTask(i){tasks[i].done=!tasks[i].done;saveTasks();}
+function deleteTask(i){tasks.splice(i,1);saveTasks();}
+function saveTasks(){localStorage.setItem("szTasks",JSON.stringify(tasks));renderTasks();}
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask();});
+const quiz=[{q:"What is the plural of “child”?",a:["childs","children","childes"],c:1},{q:"ناتج 9 × 6 يساوي؟",a:["45","54","63"],c:1},{q:"أي كوكب يُعرف بالكوكب الأحمر؟",a:["المريخ","عطارد","الأرض"],c:0},{q:"Choose the correct sentence:",a:["She go to school.","She goes to school.","She going school."],c:1}];
+function renderQuiz(){$("quizArea").innerHTML=quiz.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<label><input type="radio" name="quiz${i}" value="${j}"> ${a}</label>`).join("")}</div>`).join("");}
+function submitQuiz(){let score=0;quiz.forEach((q,i)=>{let a=document.querySelector('input[name="quiz'+i+'"]:checked');if(a&&+a.value===q.c)score++;});$("quizResult").textContent=`نتيجتك ${score} من ${quiz.length}`;stats.exams++;saveStats();}
+let mode="focus",duration=1500,left=1500,interval=null;
+function clockDraw(){$("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("timerLabel").textContent=mode==="focus"?"جلسة تركيز":"وقت استراحة";$("timerProgress").style.width=((duration-left)/duration*100)+"%";}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;$("timerStart").textContent="كمّل";return;}$("timerStart").textContent="إيقاف";interval=setInterval(()=>{left--;clockDraw();if(left<=0){clearInterval(interval);interval=null;$("timerStart").textContent="ابدأ";if(mode==="focus"){stats.minutes+=25;saveStats();alert("أحسنت! خلصت جلسة تركيز 25 دقيقة.");}else alert("خلصت الاستراحة. وقت جلسة جديدة!");changeTimerMode();}},1000);}
+function resetTimer(){if(interval)clearInterval(interval);interval=null;left=duration;$("timerStart").textContent="ابدأ";clockDraw();}
+function changeTimerMode(){if(interval)clearInterval(interval);interval=null;mode=mode==="focus"?"break":"focus";duration=mode==="focus"?1500:300;left=duration;$("timerStart").textContent="ابدأ";clockDraw();}
+if(profile){$("stage").value=profile.stage;fillGrades();$("grade").value=profile.grade;$("track").value=profile.track;$("second").value=profile.second;$("courseCaption").textContent=profile.grade+" · مدارس "+profile.track;fillLessonSelect();}
+renderCourses();renderLessons();renderQuiz();renderTasks();renderStats();clockDraw();
+</script>
+</body></html>
