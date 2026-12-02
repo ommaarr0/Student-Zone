@@ -34,7 +34,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </head>
 <body>
 <header><div class="brand">🎓 Student Zone <small>منصتك للمذاكرة والتعلّم</small></div>
-<nav><a href="#home">الرئيسية</a><a href="#courses">المواد</a><a href="#lessons">الدروس</a><a href="#exams">الامتحانات</a><a href="#planner">المذاكرة</a></nav></header>
+<nav><a href="#home">الرئيسية</a><a href="#courses">المواد</a><a href="#lessons">الدروس</a><a href="#exams">الامتحانات</a><a href="#official-curriculum">مناهج الوزارة</a><a href="#planner">المذاكرة</a></nav></header>
 <main>
 <section class="hero" id="home"><div><h1>كل دراستك في مكان واحد 💙</h1><p>اختار مرحلتك وصفك ونظام دراستك، واستكشف المواد والدروس والتدريبات. الموقع بيدعم مدارس العربي واللغات، مع اختيار اللغة الثانية.</p><a class="btn light" href="#profile">ابدأ من هنا</a></div><div class="hero-art">📚✏️</div></section>
 
@@ -46,6 +46,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="field"><label>اللغة الثانية</label><select id="second"><option value="فرنساوي">فرنساوي</option><option value="ألماني">ألماني</option><option value="إيطالي">إيطالي</option><option value="إسباني">إسباني</option></select></div>
 </div><div class="controls" style="margin-top:14px"><button class="btn" onclick="saveProfile()">حفظ وعرض المواد</button><span id="profileMsg" class="sub"></span></div>
 <div class="hint">في مدارس اللغات، لغة تدريس بعض المواد بتختلف حسب المدرسة والصف؛ راجع كتاب مدرستك للتأكد من لغة كل مادة.</div></div></section>
+
+
+<section class="section" id="official-curriculum">
+ <div class="section-head"><h2>🏛️ المناهج الرسمية 2026–2027</h2><span class="sub">روابط مباشرة لمصادر وزارة التربية والتعليم</span></div>
+ <div class="grid">
+  <article class="course"><div class="emoji">📚</div><h3>المكتبة الإلكترونية للكتب المدرسية</h3><p>اختار المرحلة والصف والمادة، وافتح الكتب الرسمية المتاحة للعام الدراسي 2026–2027، بما يناسب طلاب العربي واللغات.</p><a class="btn" href="https://studentbooks.moe.gov.eg/Books" target="_blank" rel="noopener">افتح كتب الوزارة</a></article>
+  <article class="course"><div class="emoji">🎓</div><h3>مناهج البكالوريا المصرية</h3><p>رابط صفحة مناهج البكالوريا المصرية والمواد والمسارات المعلنة.</p><a class="btn" href="https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/" target="_blank" rel="noopener">افتح مناهج البكالوريا</a></article>
+  <article class="course"><div class="emoji">🌐</div><h3>كتب اللغات</h3><p>من المكتبة الرسمية اختار المادة والصف، ثم راجع لغة الكتاب والنسخة المناسبة لنظام مدرستك.</p><a class="btn soft" href="https://studentbooks.moe.gov.eg/Books" target="_blank" rel="noopener">اختيار كتب اللغات</a></article>
+ </div>
+ <p class="hint">الموقع يفتح مصدر الوزارة الرسمي في صفحة جديدة. توافر الكتب والنسخ يحدده موقع الوزارة؛ الروابط لا تعني أن محتوى الكتب تم نسخه أو مزامنته تلقائيًا داخل Student Zone.</p>
+</section>
 
 <section class="section"><div class="section-head"><h2>📊 ملخص تقدمك</h2></div><div class="stats">
 <div class="stat"><b id="statTasks">0</b><span>مهام مكتملة</span></div><div class="stat"><b id="statLessons">0</b><span>دروس تمت مراجعتها</span></div><div class="stat"><b id="statMinutes">0</b><span>دقائق تركيز</span></div><div class="stat"><b id="statExams">0</b><span>اختبارات مكتملة</span></div>
